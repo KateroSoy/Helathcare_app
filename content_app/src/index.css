@@ -1,0 +1,34 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  
+  --color-medical-maroon: #8B1E3F;
+  --color-soft-pink: #F8D7E3;
+  --color-surface: #FFF7FA;
+  --color-muted-text: #6B7280;
+  --color-text-main: #2D2D2D;
+  --color-border-soft: #F1D6DF;
+
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-white text-text-main antialiased;
+  }
+}
+
+.medical-gradient {
+  background: linear-gradient(180deg, #FFF7FA 0%, #FFFFFF 50%, #F8D7E3 100%);
+}
+
+.hero-gradient {
+  background: linear-gradient(135deg, #FFF7FA 0%, #FFFFFF 100%);
+}
+
+.glass-card {
+  @apply bg-white/80 backdrop-blur-sm border border-border-soft rounded-xl shadow-sm;
+}

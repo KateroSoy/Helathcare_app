@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Red Flag Menstruasi</title>
+    <script>
+      /**
+       * Fix for AI Studio sandbox where window.fetch might be a read-only getter.
+       * Some polyfills (like formdata-polyfill) try to assign to window.fetch, 
+       * which throws a TypeError if it's not writable.
+       */
+      (function() {
+        try {
+          var originalFetch = window.fetch;
+          if (originalFetch) {
+            var descriptor = Object.getOwnPropertyDescriptor(window, 'fetch');
+            // If it has a getter but no setter, or if it's not writable
+            if (descriptor && (descriptor.get && !descriptor.set) || descriptor.writable === false) {
+              Object.defineProperty(window, 'fetch', {
+                configurable: true,
+                enumerable: true,
+                get: function() { return originalFetch; },
+                set: function(v) { originalFetch = v; }
+              });
+            }
+          }
+        } catch (e) {
+          console.error('Failed to patch fetch descriptor:', e);
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
+
